@@ -3,32 +3,32 @@ ANKI DESKTOP (QT6) DESIGN TOKENS
 ========================================================= */
 :root {
 --window-bg: #f5f5f5;
---menubar-bg: #f0f0f0;
---menubar-border: #dadada;
+--menubar-bg: #f2f2f2;
+--menubar-border: #e2e2e2;
 --surface: #ffffff;
---surface-hover: #efefef;
---row-hover: #e6e6e6;
---border: #dcdcdc;
---border-strong: #c8c8c8;
---hr-color: #b4b4b4;
---text: #1c1c1c;
+--surface-hover: #f0f0f0;
+--row-hover: #e5e5e5;
+--border: #e2e2e2;
+--border-strong: #cccccc;
+--hr-color: #c0c0c0;
+--text: #1f1f1f;
 --text-secondary: #555555;
 --text-muted: #767676;
---zero: #b0b0b0;
+--zero: #b5b5b5;
 /* Exact Anki queue colors */
 --anki-new: #2a75f3;
 --anki-learn: #e04343;
 --anki-due: #289643;
---anki-blue: #2563eb;
---anki-blue-hover: #1d4ed8;
+--anki-blue: #2a75f3;
+--anki-blue-hover: #1d5ed8;
 --anki-danger: #c62828;
-/* Button elevation (matches Anki Qt6 light pills) */
+/* Button elevation (Anki Qt6 light pills) */
 --btn-bg: #ffffff;
---btn-border: #d2d2d2;
+--btn-border: #d4d4d4;
 --btn-hover: #f2f2f2;
---btn-active: #e5e5e5;
---btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
---pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+--btn-active: #e6e6e6;
+--btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+--pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 /* Heatmap */
 --hm-0: #e5e7eb;
 --hm-1: #bbf7d0;
@@ -62,7 +62,7 @@ ANKI DESKTOP (QT6) DESIGN TOKENS
 --btn-hover: #424242;
 --btn-active: #4c4c4c;
 --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
---pill-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+--pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 --hm-0: #383838;
 --hm-1: #1b4332;
 --hm-2: #2d6a4f;
@@ -120,6 +120,22 @@ border: 1px solid var(--border);
 border-radius: 4px;
 padding: 1px 5px;
 }
+/* Monochrome SVG icons (zero emoji substitution on iOS/Android) */
+.icon-svg {
+width: 16px;
+height: 16px;
+display: block;
+flex-shrink: 0;
+fill: currentColor;
+}
+.icon-svg-sm {
+width: 13px;
+height: 13px;
+}
+.icon-svg-lg {
+width: 19px;
+height: 19px;
+}
 /* =========================================================
 DRAG & DROP OVERLAY
 ========================================================= */
@@ -127,7 +143,7 @@ DRAG & DROP OVERLAY
 position: fixed;
 inset: 0;
 z-index: 300;
-background: rgba(37, 99, 235, 0.14);
+background: rgba(42, 117, 243, 0.12);
 backdrop-filter: blur(2px);
 display: flex;
 align-items: center;
@@ -138,10 +154,10 @@ pointer-events: none;
 .drop-overlay-box {
 background: var(--surface);
 border: 2px dashed var(--anki-new);
-border-radius: 14px;
+border-radius: 12px;
 padding: 32px 40px;
 text-align: center;
-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 .drop-title {
 font-size: 18px;
@@ -193,32 +209,36 @@ position: relative;
 background: transparent;
 border: 1px solid transparent;
 border-radius: 4px;
-padding: 4px 10px;
-font-size: 13px;
-color: var(--text);
+padding: 3px 9px;
+font-size: 12.5px;
+color: var(--text-secondary);
 cursor: pointer;
 }
 .menu-trigger:hover,
 .menu-item.open .menu-trigger {
 background: var(--row-hover);
+color: var(--text);
 }
 .menu-dropdown,
 .popover-menu {
 position: absolute;
 top: calc(100% + 2px);
 left: 0;
-min-width: 205px;
+min-width: 210px;
 max-width: calc(100vw - 16px);
+max-height: min(70dvh, 420px);
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
 background: var(--surface);
 border: 1px solid var(--border-strong);
-border-radius: 7px;
+border-radius: 8px;
 padding: 4px;
-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 z-index: 120;
 }
 .popover-menu {
 position: fixed;
-min-width: 185px;
+min-width: 190px;
 }
 .popover-up {
 position: absolute;
@@ -226,7 +246,7 @@ top: auto;
 bottom: calc(100% + 6px);
 right: 0;
 left: auto;
-min-width: 215px;
+min-width: 220px;
 }
 .menu-dropdown button[role="menuitem"],
 .popover-menu button[role="menuitem"] {
@@ -290,8 +310,8 @@ background: var(--surface);
 pointer-events: auto;
 display: inline-flex;
 align-items: center;
-gap: 2px;
-padding: 5px 14px;
+gap: 4px;
+padding: 6px 16px;
 background: var(--surface);
 border: 1px solid var(--border);
 border-top: none;
@@ -306,9 +326,9 @@ scrollbar-width: none;
 background: transparent;
 border: none;
 border-radius: 6px;
-padding: 5px 13px;
+padding: 5px 14px;
 font-size: 14px;
-font-weight: 600;
+font-weight: 700;
 color: var(--text);
 cursor: pointer;
 white-space: nowrap;
@@ -318,11 +338,9 @@ transition: background 0.12s, color 0.12s;
 background: var(--surface-hover);
 }
 .toolbar-link.active {
-text-decoration: underline;
-text-underline-offset: 4px;
-text-decoration-thickness: 1.5px;
+color: var(--text);
 }
-.toolbar-link.sync-link.has-changes {
+.toolbar-link.sync-link {
 color: var(--anki-new);
 }
 /* =========================================================
@@ -351,7 +369,7 @@ ANKI PILL BUTTONS
 display: inline-flex;
 align-items: center;
 justify-content: center;
-gap: 5px;
+gap: 6px;
 min-height: 33px;
 padding: 5px 18px;
 background: var(--btn-bg);
@@ -377,8 +395,8 @@ opacity: 0.45;
 cursor: default;
 }
 .anki-btn-sm {
-min-height: 30px;
-padding: 4px 12px;
+min-height: 28px;
+padding: 3px 11px;
 font-size: 12.5px;
 }
 .anki-btn-primary {
@@ -420,49 +438,50 @@ gap: 10px;
 flex-wrap: wrap;
 }
 /* =========================================================
-1. DECKS VIEW
+1. DECKS VIEW (Matches Anki Qt6 Screenshot)
 ========================================================= */
 .decks-scroll {
 flex: 1;
 min-height: 0;
 overflow-y: auto;
 -webkit-overflow-scrolling: touch;
-padding: 22px calc(16px + env(safe-area-inset-right)) 20px calc(16px + env(safe-area-inset-left));
+padding: 26px calc(16px + env(safe-area-inset-right)) 24px calc(16px + env(safe-area-inset-left));
 }
 .deck-card {
 max-width: 680px;
 margin: 0 auto;
 background: var(--surface);
 border: 1px solid var(--border);
-border-radius: 10px;
-padding: 14px 18px 18px;
+border-radius: 12px;
+padding: 18px 20px 22px;
 }
 .deck-table-head {
 display: grid;
-grid-template-columns: 1fr 56px 56px 56px 34px;
+grid-template-columns: 1fr 62px 62px 62px 38px;
 align-items: center;
-padding: 2px 10px 10px;
+padding: 2px 12px 12px;
 border-bottom: 1px solid var(--border);
-font-size: 13.5px;
+font-size: 14px;
 font-weight: 700;
 color: var(--text);
 }
 .dt-num {
 text-align: right;
-padding-right: 4px;
+padding-right: 6px;
 }
 .deck-list {
 display: flex;
 flex-direction: column;
-padding-top: 8px;
+gap: 2px;
+padding-top: 14px;
 }
 .deck-row {
 display: grid;
-grid-template-columns: 1fr 56px 56px 56px 34px;
+grid-template-columns: 1fr 62px 62px 62px 38px;
 align-items: center;
 min-height: 36px;
-padding: 2px 10px;
-border-radius: 10px;
+padding: 2px 12px;
+border-radius: 999px;
 cursor: pointer;
 transition: background 0.1s;
 }
@@ -476,12 +495,13 @@ align-items: center;
 min-width: 0;
 }
 .deck-toggle {
-width: 24px;
-height: 28px;
+width: 22px;
+height: 26px;
 border: none;
 background: transparent;
 color: var(--text-secondary);
-font-size: 15px;
+font-size: 14px;
+font-weight: 500;
 line-height: 1;
 cursor: pointer;
 display: inline-flex;
@@ -494,7 +514,6 @@ border-radius: 4px;
 }
 .deck-toggle:hover {
 color: var(--text);
-background: rgba(0, 0, 0, 0.05);
 }
 .deck-toggle.placeholder {
 visibility: hidden;
@@ -508,7 +527,7 @@ cursor: pointer;
 font-size: 14.5px;
 font-weight: 400;
 color: var(--text);
-padding: 4px;
+padding: 4px 2px;
 overflow: hidden;
 text-overflow: ellipsis;
 white-space: nowrap;
@@ -520,8 +539,8 @@ text-decoration: underline;
 }
 .deck-num {
 text-align: right;
-padding-right: 4px;
-font-size: 14px;
+padding-right: 6px;
+font-size: 14.5px;
 font-variant-numeric: tabular-nums;
 font-weight: 500;
 }
@@ -532,16 +551,16 @@ font-weight: 500;
 .deck-gear-cell {
 display: flex;
 justify-content: flex-end;
+align-items: center;
 }
 .deck-gear-btn {
-width: 30px;
-height: 30px;
+width: 28px;
+height: 28px;
 border: none;
 background: transparent;
 color: var(--text-secondary);
-font-size: 16px;
 cursor: pointer;
-border-radius: 6px;
+border-radius: 50%;
 display: inline-flex;
 align-items: center;
 justify-content: center;
@@ -563,9 +582,9 @@ color: var(--text-muted);
 }
 .today-summary {
 max-width: 680px;
-margin: 16px auto 0;
+margin: 22px auto 0;
 text-align: center;
-font-size: 13px;
+font-size: 13.5px;
 color: var(--text-secondary);
 }
 /* =========================================================
@@ -586,7 +605,7 @@ width: 100%;
 max-width: 520px;
 background: var(--surface);
 border: 1px solid var(--border);
-border-radius: 10px;
+border-radius: 12px;
 padding: 28px 32px;
 text-align: center;
 }
@@ -650,10 +669,11 @@ padding: 28px calc(24px + env(safe-area-inset-right)) 36px calc(24px + env(safe-
 }
 .study-flag-indicator {
 position: absolute;
-top: 12px;
+top: 14px;
 right: calc(18px + env(safe-area-inset-right));
-font-size: 20px;
-line-height: 1;
+display: inline-flex;
+align-items: center;
+justify-content: center;
 }
 .flag-color-1 { color: #e53935; }
 .flag-color-2 { color: #fb8c00; }
@@ -682,9 +702,16 @@ margin: 0.4em auto;
 }
 .card-face img {
 max-width: 100%;
-max-height: 360px;
+max-height: 420px;
+width: auto;
+height: auto;
+object-fit: contain;
 display: block;
 margin: 12px auto;
+border-radius: 6px;
+background: #ffffff;
+border: 1px solid var(--border);
+cursor: zoom-in;
 }
 .anki-hr {
 border: none;
@@ -801,7 +828,6 @@ cursor: pointer;
 display: inline-flex;
 align-items: center;
 justify-content: center;
-font-size: 11px;
 padding: 0;
 }
 .flag-0 { background: var(--surface); color: var(--text-muted); }
@@ -809,6 +835,44 @@ padding: 0;
 .flag-2 { background: #fb8c00; border-color: #ef6c00; }
 .flag-3 { background: #43a047; border-color: #2e7d32; }
 .flag-4 { background: #1e88e5; border-color: #1565c0; }
+/* Image Zoom Lightbox */
+.image-zoom-wrap {
+position: relative;
+max-width: 96vw;
+max-height: 90dvh;
+overflow: auto;
+-webkit-overflow-scrolling: touch;
+touch-action: pinch-zoom pan-x pan-y;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.image-zoom-wrap img {
+max-width: 94vw;
+max-height: 86dvh;
+object-fit: contain;
+border-radius: 8px;
+background: #ffffff;
+box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+cursor: zoom-out;
+}
+.image-zoom-close {
+position: fixed;
+top: calc(14px + env(safe-area-inset-top));
+right: calc(14px + env(safe-area-inset-right));
+z-index: 165;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+border: 1px solid var(--border-strong);
+background: var(--surface);
+color: var(--text);
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
 /* =========================================================
 4. BROWSER VIEW
 ========================================================= */
@@ -943,12 +1007,17 @@ z-index: 2;
 .browser-table tbody tr.row-suspended { opacity: 0.6; background: rgba(251, 192, 45, 0.14); }
 .browser-table tbody tr.row-buried { opacity: 0.65; }
 .col-check { width: 38px; text-align: center !important; }
-.col-actions { width: 82px; white-space: nowrap; }
+.col-actions { width: 96px; white-space: nowrap; }
 .front-cell {
 max-width: 260px;
 overflow: hidden;
 text-overflow: ellipsis;
 white-space: nowrap;
+}
+.front-flag-inline {
+display: inline-flex;
+vertical-align: -2px;
+margin-right: 5px;
 }
 .row-action-btn {
 border: none;
@@ -957,6 +1026,10 @@ cursor: pointer;
 padding: 4px 7px;
 border-radius: 4px;
 color: var(--text-secondary);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+vertical-align: middle;
 }
 .row-action-btn:hover { background: var(--row-hover); color: var(--text); }
 .browser-statusbar {
@@ -986,7 +1059,7 @@ margin-bottom: 14px;
 .stat-box {
 background: var(--surface);
 border: 1px solid var(--border);
-border-radius: 8px;
+border-radius: 10px;
 padding: 14px;
 text-align: center;
 }
@@ -1003,7 +1076,7 @@ margin-top: 2px;
 .stat-panel {
 background: var(--surface);
 border: 1px solid var(--border);
-border-radius: 8px;
+border-radius: 10px;
 padding: 16px 18px;
 margin-bottom: 14px;
 }
@@ -1132,6 +1205,18 @@ gap: 12px;
 }
 .status-ok { color: var(--anki-due); }
 .status-warn { color: var(--anki-learn); }
+.transfer-box {
+margin-top: 12px;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 12px 14px;
+}
+.transfer-box-title {
+font-size: 13px;
+font-weight: 700;
+margin-bottom: 4px;
+}
 /* =========================================================
 FORMS, INPUTS, RTE & MODALS
 ========================================================= */
@@ -1153,12 +1238,58 @@ padding: 4px 8px;
 font-size: 12.5px;
 }
 .form-row { margin-bottom: 12px; }
-.form-row label {
+.form-row > label {
 display: block;
 margin-bottom: 4px;
 font-size: 12.5px;
 font-weight: 600;
 color: var(--text-secondary);
+}
+.field-header-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 5px;
+}
+.field-header-row > label {
+margin: 0;
+font-size: 12.5px;
+font-weight: 600;
+color: var(--text-secondary);
+}
+.field-header-actions {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+.note-reverse-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 8px;
+padding: 7px 10px;
+margin-bottom: 12px;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 8px;
+}
+.checkbox-label {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+font-size: 13px;
+color: var(--text);
+cursor: pointer;
+user-select: none;
+}
+.checkbox-label input[type="checkbox"] {
+width: 16px;
+height: 16px;
+accent-color: var(--anki-new);
+margin: 0;
+cursor: pointer;
 }
 .form-grid-2 {
 display: grid;
@@ -1179,7 +1310,7 @@ border-bottom: 1px solid var(--border);
 display: grid;
 grid-template-columns: repeat(2, 1fr);
 gap: 12px;
-margin-bottom: 12px;
+margin-bottom: 10px;
 }
 .inline-field {
 display: flex;
@@ -1191,6 +1322,25 @@ font-size: 13px;
 font-weight: 600;
 color: var(--text-secondary);
 white-space: nowrap;
+}
+.deck-select-combo {
+display: flex;
+align-items: center;
+gap: 6px;
+flex: 1;
+min-width: 0;
+}
+.inline-new-deck-row {
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-radius: 8px;
+padding: 10px 12px;
+margin-bottom: 12px;
+}
+.inline-new-deck-controls {
+display: flex;
+align-items: center;
+gap: 8px;
 }
 .rte-toolbar {
 display: flex;
@@ -1219,8 +1369,8 @@ background: var(--surface);
 border-color: var(--border-strong);
 }
 .rte-editor {
-min-height: 90px;
-max-height: 220px;
+min-height: 92px;
+max-height: 240px;
 overflow-y: auto;
 -webkit-overflow-scrolling: touch;
 padding: 8px 10px;
@@ -1231,19 +1381,35 @@ outline: none;
 line-height: 1.45;
 -webkit-user-select: text;
 user-select: text;
+transition: border-color 0.12s, background 0.12s;
+}
+.rte-editor:empty::before {
+content: attr(data-placeholder);
+color: var(--text-muted);
+pointer-events: none;
 }
 .rte-editor:focus { border-color: var(--anki-new); }
+.rte-editor.drag-over {
+border-color: var(--anki-new);
+background: rgba(42, 117, 243, 0.06);
+}
 .rte-editor img {
 max-width: 100%;
-max-height: 180px;
+max-height: 200px;
+width: auto;
+height: auto;
 display: block;
 margin: 6px 0;
+border-radius: 6px;
+background: #ffffff;
+border: 1px solid var(--border);
+cursor: pointer;
 }
 .modal-backdrop {
 position: fixed;
 inset: 0;
 z-index: 150;
-background: rgba(0, 0, 0, 0.38);
+background: rgba(0, 0, 0, 0.36);
 display: flex;
 align-items: center;
 justify-content: center;
@@ -1285,7 +1451,9 @@ height: 32px;
 border-radius: 5px;
 cursor: pointer;
 color: var(--text-secondary);
-font-size: 15px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
 }
 .modal-close:hover { background: var(--row-hover); color: var(--text); }
 .modal-body {
@@ -1381,20 +1549,40 @@ box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 TOUCH DEVICES (IPAD, IPHONE, ANDROID TABLETS & PHONES)
 ========================================================= */
 @media (hover: none) and (pointer: coarse) {
+.anki-input,
+textarea.anki-input,
+select.anki-input,
+.anki-input-sm,
+.rte-editor {
+font-size: 16px;
+}
+.row-check,
+#browserSelectAll,
+.checkbox-label input[type="checkbox"] {
+width: 19px;
+height: 19px;
+}
 .deck-gear-btn {
 opacity: 0.78;
-width: 36px;
-height: 36px;
+width: 34px;
+height: 34px;
 }
 .deck-row {
 min-height: 44px;
 }
 .deck-toggle {
-width: 30px;
+width: 28px;
 height: 34px;
 }
 .anki-btn {
 min-height: 40px;
+}
+.anki-btn-sm {
+min-height: 36px;
+}
+.rte-btn {
+min-height: 38px;
+min-width: 36px;
 }
 .menu-trigger {
 padding: 6px 10px;
@@ -1468,9 +1656,9 @@ padding: 12px 10px 14px;
 }
 .deck-table-head,
 .deck-row {
-grid-template-columns: 1fr 42px 42px 42px 34px;
-padding-left: 6px;
-padding-right: 4px;
+grid-template-columns: 1fr 44px 44px 44px 34px;
+padding-left: 8px;
+padding-right: 6px;
 }
 .study-bottombar {
 display: grid;
@@ -1530,5 +1718,21 @@ grid-template-columns: repeat(2, 1fr);
 .form-grid-2,
 .note-top-selectors {
 grid-template-columns: 1fr;
+}
+.modal-backdrop {
+padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+}
+.modal {
+max-height: 94dvh;
+border-radius: 12px;
+}
+.modal-body {
+padding: 12px;
+}
+.modal-footer {
+padding: 10px 12px;
+}
+.card-face img {
+max-height: 320px;
 }
 }
