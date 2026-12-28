@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcards-pwa-v7';
+const CACHE_NAME = 'flashcards-pwa-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('install', event => {
   );
 });
 
-// Activate: purge older caches and take control immediately
+// Activate: purge older app-shell caches (never touches IndexedDB or localStorage) and take control immediately
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -35,38 +35,68 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Fetch: Stale-While-Revalidate for instant offline launch + background refresh when online
+// Helper: fetch with short timeout so flaky mobile connections fall back to cache quickly
+async function fetchWithTimeout(request, timeoutMs = 3500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Fetch: Network-First (with fast timeout) for core app files so GitHub Pages updates appear immediately,
+// while falling back seamlessly to offline cache when offline or on slow mobile networks.
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  const networkUpdate = fetch(event.request)
-    .then(async response => {
-      if (response && response.status === 200 && response.type === 'basic') {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(event.request, response.clone());
-      }
-      return response;
-    })
-    .catch(() => null);
+  const isCore =
+    event.request.mode === 'navigate' ||
+    /\/(index\.html|style\.css|app\.js|manifest\.json)?$/i.test(url.pathname);
 
-  // Register background update synchronously during fetch dispatch (avoids InvalidStateError)
-  event.waitUntil(networkUpdate);
+  if (isCore) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async cache => {
+        try {
+          const resp = await fetchWithTimeout(event.request, 3500);
+          if (resp && resp.status === 200 && resp.type === 'basic') {
+            await cache.put(event.request, resp.clone());
+          }
+          return resp;
+        } catch (_) {
+          const cached = await cache.match(event.request, { ignoreSearch: true });
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            const fallback = await cache.match('./index.html');
+            if (fallback) return fallback;
+          }
+          return new Response('Offline', { status: 503, statusText: 'Offline' });
+        }
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async cache => {
       const cached = await cache.match(event.request, { ignoreSearch: true });
-      if (cached) return cached;
-
-      const resp = await networkUpdate;
-      if (resp) return resp;
-
-      if (event.request.mode === 'navigate') {
-        const fallback = await cache.match('./index.html');
-        if (fallback) return fallback;
+      const networkUpdate = fetch(event.request)
+        .then(async resp => {
+          if (resp && resp.status === 200 && resp.type === 'basic') {
+            await cache.put(event.request, resp.clone());
+          }
+          return resp;
+        })
+        .catch(() => null);
+      if (cached) {
+        event.waitUntil(networkUpdate);
+        return cached;
       }
-      return new Response('Offline', { status: 503, statusText: 'Offline' });
+      const resp = await networkUpdate;
+      return resp || new Response('Offline', { status: 503, statusText: 'Offline' });
     })
   );
 });
