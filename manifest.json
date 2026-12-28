@@ -1,4 +1,5 @@
 {
+"id": "./",
 "name": "Anki — Spaced Repetition",
 "short_name": "Anki",
 "description": "Offline spaced repetition flashcard app modeled on Anki Desktop",
